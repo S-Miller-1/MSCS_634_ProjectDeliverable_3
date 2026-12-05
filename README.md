@@ -4,7 +4,7 @@
 I used 524,878 cleaned UCI Online Retail records to classify orders, group customers, and identify products bought together.
 
 ## Classification
-I trained Decision Tree and KNN on the earliest 80% of invoices and tested on the latest 20%. High-value orders exceeded £502.10, the training set's 75th percentile. Grid search with five time-series folds selected a tree depth of 5 and a minimum leaf size of 30. Validation F1 was 0.751.
+I trained Decision Tree and KNN on the earliest 80% of invoices and tested on the latest 20%. High-value orders exceeded £502.10, the training set's 75th percentile. Grid search with five time-series folds selected a tree depth of 5 and a minimum leaf size of 30. Validation F1 was 0.751. Limiting depth and requiring 30 samples per leaf helps prevent overfitting. KNN features were scaled so larger numeric ranges did not dominate distance.
 
 | Model | Accuracy | F1 | ROC AUC |
 |---|---:|---:|---:|
@@ -32,6 +32,9 @@ Apriori used minimum support of 1%, confidence of 20%, and lift above 1.
 | Rosemary and parsley herb markers | Thyme herb marker | 1.02% | 94.4% | 79.52 |
 
 This rule suggests a herb marker bundle or a related-product recommendation. Its low support means the pattern applies to a small share of orders. All ten leading rules are in association_rules.csv.
+
+## Challenges
+High-value orders are less common, so I tuned using F1 instead of accuracy alone. Customer spending was skewed, so I used log transforms and scaling. I excluded missing customer IDs from clustering and filtered rare products before Apriori to reduce memory use. Low-support rules are useful for targeted offers, not general buying habits.
 
 ## Conclusion
 The tuned tree, customer groups, and product rules could support order handling, targeted marketing, and inventory planning. These ideas need testing on future purchases before business use.
